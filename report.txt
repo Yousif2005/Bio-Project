@@ -1,0 +1,53 @@
+BioKit report
+=============
+input: data/example.fasta
+        enzyme=GAATTC cut_offset=1   motif_len=4   window=20
+records: 2
+
+[1] FASTA summary
+    name length GC
+    seq1           58 0.517
+    seq2           26 0.077
+
+[2] Restriction sites (1-based)
+    enzyme:    GAATTC
+    positions: [18]
+
+[3] Digest fragments
+    lengths: [18, 40]
+
+[4] Partial digest reconstruction
+    sites X (from [2]): [0, 18, 58]
+    L = sorted Delta X: [18, 40, 58]
+    brute_force_pdp
+        candidates tested: 2
+        solutions:         [[0, 18, 58], [0, 40, 58]]
+    partial_digest
+        recursive calls:   3
+        candidates tested: 2
+        solutions:         [[0, 18, 58], [0, 40, 58]]
+    reconstructed: yes (X is among the solutions)
+
+[5] Motif analysis
+    source: input FASTA (2 sequences)
+    greedy motifs:       ['GAAT', 'GAAT']
+    consensus:           GAAT
+    consensus score:     8
+    brute-force starts:  (18, 17)
+    brute-force score:   8
+    median string:       AATT
+    total distance:      0
+    vertices visited:    21
+    leaves examined:     3
+
+[6] Rearrangement demo
+    source: data/permutation.txt
+    permutation:        (6, 1, 2, 3, 4, 5)
+    BFS exact distance: 2
+    simple_reversal_sort:
+        moves: [((1, 2), (1, 6, 2, 3, 4, 5)), ((2, 3), (1, 2, 6, 3, 4, 5)), ((3, 4), (1, 2, 3, 6, 4, 5)), ((4, 5), (1, 2, 3, 4, 6, 5)), ((5, 6), (1, 2, 3, 4, 5, 6))]
+        steps: 5
+    approximation ratio: 5 / 2 = 2.5
+    pancake_sort flips: [6, 5]
+
+end of report

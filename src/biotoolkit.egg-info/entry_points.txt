@@ -1,0 +1,3 @@
+[console_scripts]
+biotoolkit = biotoolkit.repl:main
+toolkit = biotoolkit.cli:main
